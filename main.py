@@ -11,7 +11,7 @@ for i in range(32):
 M=["abcdefgh"[2*(i%4)+((i//4)&1)]+str(i//4+1)for i in range(32)]
 R=random.Random(987654321)
 Z=[[R.getrandbits(64)for _ in range(5)]for _ in range(32)]
-K=175;B=7000;D=0;T={};H=[0]*1024;L=[0]*64
+K=175;B=9000;D=0;T={};H=[0]*1024;L=[0]*64
 class A(Exception):pass
 def P(t):
  p=t.split();b=[0]*32
@@ -81,7 +81,7 @@ def S(b,s,d,a,be,h,q):
   if e[2]==1 and e[1]>=be:return e[1]
   if e[2]==2 and e[1]<=a:return e[1]
   v0=e[3]
- m.sort(key=lambda m:(0 if m==v0 else 1,-1000*len(m[1])-500*((m[0][-1]//4)in(0,7))-H[m[0][0]*32+m[0][-1]]-(500 if L[d]==m[0][0]*32+m[0][-1] else 0)))
+ m.sort(key=lambda m:(0 if m==v0 else 1,-1000*len(m[1])-100*sum(3 if abs(b[j])==2 else 1 for j in m[1])-500*((m[0][-1]//4)in(0,7))-H[m[0][0]*32+m[0][-1]]-(500 if L[d]==m[0][0]*32+m[0][-1] else 0)))
  bs=-1000000;fl=2
  for m in m:
   q,w,hh=Y(b,m,h)
